@@ -1,0 +1,366 @@
+% APF Paper 2. The Standard Model as the Least Theory of Its Kind. Version 8.3, December 2026.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,array,longtable,enumitem,caption,needspace,placeins,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=14pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\widowpenalty10000\clubpenalty10000\emergencystretch=1.4em
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\e}{\varepsilon}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\rec}{\operatorname{rec}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 4pt}\setlength{\floatsep}{10pt plus 3pt minus 3pt}\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.82}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyhead[R]{\small E.~S.~Brooke}\fancyfoot[C]{\thepage}
+
+\usepackage{graphicx}\usepackage[export]{adjustbox}\graphicspath{{figures/}}\usepackage[hidelinks,pdftitle={The Standard Model as the Least Theory of Its Kind},pdfsubject={APF Paper 2},pdfauthor={Ethan S. Brooke}]{hyperref}
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\SU}{\mathrm{SU}}\newcommand{\U}{\mathrm{U}}\newcommand{\bb}[1]{#1^{*}}
+\fancyhead[L]{\small\itshape APF Paper 2: The Standard Model as the Least Theory of Its Kind}
+\title{\textbf{The Standard Model\\ as the Least Theory of Its Kind}\\[0.5em]\normalsize Paper~2 of the Admissibility Physics Framework}
+\author{Ethan S.~Brooke\thanks{Electronic address: brooke.ethan@gmail.com. ORCID: \href{https://orcid.org/0009-0001-2261-4682}{0009-0001-2261-4682}. A Technical Supplement with the complete statements and proofs accompanies this paper. \copyright\ 2026 Ethan S.\ Brooke. Licensed under CC BY~4.0.}}
+\date{\small Version 8.3, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+We ask which gauge theory is the least one whose forces can change the amount of matter. The size of a theory is the number of kinds of particle states of its free fields: one for each generator of the gauge algebra and one for each component of a fermion field. The gauge algebra, the fields and the number of copies are left open. It is required that the anomalies cancel, that the gauge symmetry allows no mass term, and that the fields form at least three identical copies. We prove that there are at least 57 kinds, and that only the gauge algebra and the fermions of the Standard Model with exactly three generations have this number. If in addition a quark has an invariant coupling to a scalar field, which it needs in order to obtain mass from it, there are at least 61 kinds, and one complex doublet is added. The three sorts of fields need not count alike. In particular no theory of this class has fewer than 106.75 degrees of freedom in a hot gas, the value of the Standard Model.
+
+If one affordable set of records shows which kinds of particles are present, and each further record costs at least a fixed amount as in Paper~1 of this series, these numbers are lower bounds on the budget. For two or more copies the absence of an allowed mass is equivalent to a condition of Paper~5: the forces alone form the operator from which the complex numbers of quantum mechanics are obtained.
+
+That there are at least three copies is taken from observation, and the anomaly conditions from the theory of quantum fields. That nature realizes the least theory is an assumption, which the masses of neutrinos and dark matter may contradict. The main theorems have been verified in the proof assistant Lean for every gauge algebra. Known facts on small representations enter there as hypotheses.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The Standard Model has the gauge group $\SU(3)\times\SU(2)\times\U(1)$ and three copies of five multiplets of fermions,
+\begin{equation}\label{eq:gen}
+Q=(\mathbf3,\mathbf2)_{v},\quad u=(\bb{\mathbf3},\mathbf1)_{-4v},\quad d=(\bb{\mathbf3},\mathbf1)_{2v},\quad L=(\mathbf1,\mathbf2)_{-3v},\quad e=(\mathbf1,\mathbf1)_{6v}.
+\end{equation}
+All fields are written as left-handed fields. The numbers in parentheses are the dimensions of the representations of $\SU(3)$ and $\SU(2)$, an asterisk denotes the conjugate representation, and the subscript is the charge under $\U(1)$, the hypercharge, with $v=\frac16$ in the usual unit. We call this set of fields a \emph{generation}. The theory explains neither the group nor the multiplets nor their number. If the group and the representations are given and the copies are equal, the hypercharges are nearly fixed by the cancellation of anomalies \cite{GM,FM,Geng}. It is also known that a generation is the smallest anomaly-free chiral set of fields for this group \cite{GM,BDS}. If the anomaly of Witten is left out of account, there is a smaller set with 12 components \cite{HR}.
+
+This paper leaves the group and the representations open and asks for a property of the forces. Electromagnetism creates and destroys particles only together with their antiparticles. The number of particles of a kind, minus that of their antiparticles, stays the same. The weak force can change such a number: 't~Hooft showed in 1976 that a gauge field with a winding number changes the number of quarks \cite{Hooft}. We ask for which gauge theories this is possible, and which of them is the least.
+
+\paragraph{Results.} The answer is the Standard Model. Let a theory consist of at least three identical copies of any fermion fields with any gauge algebra. Let the anomalies cancel, and let the symmetry allow no mass term. If the forces can change the amount of matter, the theory has at least 57 kinds of particle states, and 57 only if its gauge algebra and its fermions are those of the Standard Model with three generations (Theorem~\ref{B3}). If a quark couples to a scalar field, there are at least 61, and one scalar doublet is added (Theorem~\ref{B4}). The result remains the same if a generator, a component of a fermion field and a component of a scalar field count with different weights, within wide limits (Theorem~\ref{B6}). The number 61 also remains if the three copies have equal representations of the simple groups but different charges, provided that all quarks obtain mass (Theorem~\ref{B5}).
+
+\paragraph{How the number arises.} The argument can be stated in a few sentences. A force can change the amount of matter only if it distinguishes particles from antiparticles, which $\U(1)$ and $\SU(2)$ by themselves do not do in the required sense. The smallest group that can is $\SU(3)$. Acting alone it needs 27 components in each copy to be free of anomalies. If $\SU(2)$ acts on the quarks as well, fewer are sufficient: a quark doublet with 6 components and two antitriplets with 3 each. The anomaly of Witten then requires a further doublet, the leptons. Several copies of this doublet are protected from mass only by a charge, which is hypercharge. Its anomalies require one more field, the electron, and fix all charges. This gives 15 components. Three copies have 45, the gauge fields are 12, and the sum is 57 (Fig.~\ref{fig:kinds}). To couple to a quark of a generation, a scalar field needs at least four real components.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{kinds}
+\caption{The 61 kinds of particle states of the least theory. Each square is one kind. Shaded: the generators of the gauge algebra. White: the components of the fermion fields \eqref{eq:gen} in three copies. With a diagonal line: the real components of the scalar doublet $\phi$. Without the scalar field there are 57.}\label{fig:kinds}
+\end{figure}
+
+\paragraph{Limitations.} The theorems compare theories. They do not say why nature should realize the least one. The number of copies is not derived: at least three are required, and exactly three result. The anomaly conditions are taken over from the theory of quantum fields. The masses, the mixing of the generations, the strengths of the forces and the global form of the gauge group are not determined.
+
+\paragraph{Place in the series.} Paper~1 \cite{P1} assumes that a distinction is held by records, that each additional record costs at least a fixed amount, and that the budget is finite. Paper~5 \cite{P5} obtains the complex numbers of quantum mechanics from one operator, the quarter turn. Paper~13 \cite{P13} defines what a kind of states is. Section~\ref{sec:base} states what is used of these papers, and this paper can be read by itself.
+
+\paragraph{Organization.} Section~\ref{sec:ass} defines what a theory is and what is counted. Section~\ref{sec:base} connects the two notions with Papers~1 and~5. Section~\ref{sec:matter} states when the forces can change the amount of matter, Sec.~\ref{sec:main} contains the main theorems, and Sec.~\ref{sec:why} explains the proof. Section~\ref{sec:flavor} treats copies with different charges, and Sec.~\ref{sec:beyond} the theories next to the least one. The Technical Supplement \cite{S2} contains the complete statements and proofs. The theorems have the same numbers there, with the prefix~S.
+
+\section{Theories and their kinds of states}\label{sec:ass}
+
+\subsection{Theories}
+A \emph{theory} consists of the Lie algebra of a compact gauge group and of left-handed fermion fields, each with an irreducible representation. A right-handed field is entered as its left-handed conjugate. The algebra is a sum of simple parts and of any number of factors $\U(1)$, and the charges are real numbers. We denote an algebra by a group that has it, and write $G$ for this group. The fields consist of $N$ identical copies of a finite list, the \emph{content}. The number $n$ of \emph{components} of a content is the sum of the dimensions of its representations. For a generation $n=6+3+3+2+1=15$.
+
+A gauge theory is consistent only if its anomalies cancel. For every simple factor $\SU(m)$ with $m\ge3$ the sum of the cubic anomalies has to vanish \cite{GG}. We normalize it to 1 for the smallest representation. It has the opposite sign for the conjugate one. For $\SU(2)$ the number of doublets has to be even, as Witten showed \cite{Witten}, where larger representations count with their index. For each factor $\U(1)$ the sum of the charges, weighted with the index under each simple factor, has to vanish, and so has the sum of the charges of all components \cite{DS,AW}. Finally the sum of the products of any three charges has to vanish. We refer to these conditions by saying that \emph{the anomalies cancel}. They are necessary for a theory to exist, and for the lower bounds nothing more is used.
+
+\subsection{Masses that the symmetry allows}
+A mass term connects two left-handed fields and is invariant under the gauge group if and only if their representations are conjugate to each other. An example is a left-handed electron and a left-handed positron under electromagnetism. A field with a real representation can have a mass by itself. A doublet of $\SU(2)$ without charge is an intermediate case. Its representation is equivalent to its conjugate, but the invariant is antisymmetric, and the mass term of a single doublet vanishes. Two copies of it can have a common mass.
+
+The size of an allowed mass is not related to the scale at which the symmetry is broken, and nothing in the symmetry keeps it small. The theorems therefore concern the fields that the symmetry protects. If the allowed masses are present, with matrices of the greatest possible rank, some fields may be left without one. We call them the \emph{remainder} of the theory. It may be empty. If the anomalies of a theory cancel, those of its remainder do (Proposition~B of the supplement). We consider theories whose remainder consists of identical copies, and say that the forces \emph{allow no mass} of these fields. For two or more copies this means that no two fields of the content are conjugate to each other, and that no field is conjugate to itself. Fields with an allowed mass may be present in addition. The theorems neither predict nor exclude them, but they are not needed in the least theory.
+
+\subsection{What is counted}\label{sec:kinds}
+Paper~13 defines a \emph{kind} of states by what a given set of symmetries cannot change. For free massless fields the symmetries of space-time together with CPT leave one kind for every generator of the gauge algebra and one for every component of a fermion field (Proposition~A of the supplement). A theory without scalar fields thus has
+\begin{equation}\label{eq:count}
+\dim G+Nn
+\end{equation}
+kinds, and each real component of a scalar field adds one. A component of a fermion field stands for a particle of one helicity together with its antiparticle, and a generator for a gauge particle with its two helicities.
+
+The gauge transformations are not among the symmetries that are admitted here. If they were, all components of a multiplet would be one kind, and the Standard Model would not be the least theory. This is a choice, and the results depend on it. It has a physical meaning. In the interacting theory no gauge-invariant measurement distinguishes the three colors of a quark, but their number can be observed, for instance in the production of hadrons by electrons and positrons, and in the pressure of a hot gas. Theorem~\ref{B6} is stated for this pressure.
+
+\section{What Papers 1 and 5 supply}\label{sec:base}
+
+\subsection{A record for each kind}
+In Paper~1 a distinction is held by records. A set of records has a price, there is a finite budget $C$, and each additional record raises the price by at least a fixed amount $\e>0$ as long as the set remains within the budget. Consider one set of records, held together, that shows for each kind of particle state whether particles of this kind are present. If there are $K$ kinds, there are $2^K$ cases. A record with two values distinguishes two cases, and $m$ records at most $2^m$.
+
+\begin{theorem}[a record for each kind]\label{B1}
+Let a set of records with two values each be held within the budget $C$, and let their values together be different in any two of the $2^K$ cases. Then there are at least $K$ records, their price is at least $K\e$, and $K\le C/\e$. Conversely, $K$ records are sufficient to distinguish the cases.
+\end{theorem}
+\noindent
+A lower bound on the number of kinds is therefore a lower bound on the budget. This statement is conditional. It concerns the free fields, and we do not describe a measurement in the interacting theory that would form such records.
+
+\subsection{Mass and the quarter turn}
+In Paper~5 a finite system is described by a real vector space with an inner product and an algebra of operators that contains with each operator its adjoint. A \emph{quarter turn} is an orthogonal operator $J$ of the algebra that commutes with all its members and has the square $-1$. If there is one, the operations of the system supply the complex numbers themselves: the system is described by complex matrices, and the multiplication by the number $i$ is the operation $J$.
+
+A left-handed particle has such an operator from its motion. The spin in the three directions of space is described by the Pauli matrices, and their product is $\sigma_1\sigma_2\sigma_3=i\,\mathbf 1$. The gauge transformations act on the components of the fields and commute with it. They can be added and multiplied with real coefficients, and one can ask whether they form the number $i$ by themselves.
+
+\begin{theorem}[mass and the quarter turn]\label{B2}
+Let there be $N\ge2$ identical copies. The forces allow no mass of the fields if and only if the gauge transformations alone form the quarter turn, that is, if a real linear combination of gauge transformations is the number $i$ on all fields.
+\end{theorem}
+\begin{proof}[Outline of the proof]
+An allowed mass is given by an invariant bilinear form on the components of the fields. Equivalently, it is an antilinear map $D$ that commutes with all gauge transformations. Since $Di=-iD$, such a map vanishes if $i$ is a real combination of gauge transformations.
+
+Conversely, let no mass be allowed. Then there is no invariant bilinear form $b$ on the components of one copy, whether it is symmetric or not. For $b$ would connect the first copy with the second and its transpose the second with the first, and together they are symmetric and form a mass of two copies. An operator that commutes with all gauge transformations is the sum of a linear and an antilinear operator with the same property. The second is zero. Hence every such operator commutes with $i$. By von~Neumann's double commutant theorem \cite{vN}, $i$ then belongs to the real algebra that the gauge transformations generate.
+\end{proof}
+\noindent
+The fields that the forces protect from mass are thus the same as the fields for which the forces alone form a system in the sense of Paper~5. The theorem uses no representation theory. It holds for every set of transformations that contains with each one its inverse, preserves the inner product and commutes with $i$, if combinations of products of the transformations are admitted. In a group the products are again transformations. An example is a generation. With the hypercharges $1,-4,2,-3,6$, a fifth of the full turn of hypercharge multiplies $Q$, $u$ and $e$ by $w=e^{2\pi i/5}$ and $d$ and $L$ by $w^2$, because the charges leave the remainders 1 and 2 on division by 5. A real combination of $w$, $\bar w$, $w^2$ and $\bar w^2$ gives $i$ for both. Four transformations of hypercharge thus add up to the number $i$ on all 15 components (Fig.~\ref{fig:quarter}). The gauge fields themselves have a real representation, and on them the forces do not form a quarter turn. The statement concerns matter.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{quarter_turn_of_hypercharge}
+\caption{The forces of a generation form the number $i$. Arrow $k$ is the turn of hypercharge by $k$ fifths of the full turn, multiplied by the real number $c_k$, with $c_1=-c_4=\frac25(\sin72^\circ+\sin144^\circ)\approx0.616$ and $c_2=-c_3=\frac25(\sin144^\circ-\sin72^\circ)\approx-0.145$. (a)~On $Q$, $u$ and $e$ a fifth of the full turn is the multiplication by $w$. (b)~On $d$ and $L$ it is the multiplication by $w^2$. With the same four numbers both sums end at $i$.}\label{fig:quarter}
+\end{figure}
+
+\section{Forces that can change the amount of matter}\label{sec:matter}
+
+A \emph{matter number} assigns to each irreducible representation of the simple factors of $G$ an integer, and the opposite integer to the conjugate representation. It is zero for a representation that is equivalent to its conjugate. The charges are not taken into account. The number of quarks minus the number of antiquarks is an example. The gauge interactions conserve every matter number classically. In quantum theory a gauge field of a simple factor with the winding number $\nu$ changes a matter number $X$ by \cite{Hooft}
+\begin{equation}\label{eq:winding}
+\Delta X=\nu\sum_f X(f)\,T(f),
+\end{equation}
+where the sum extends over the fields and $T(f)$ is the index of $f$ under this factor, multiplied by its dimension under the others. A factor $\U(1)$ has no winding number. The forces \emph{can change the amount of matter} if some matter number is changed by a gauge field of a simple factor.
+
+\begin{theorem}[matter and handedness]\label{T11}
+The forces can change the amount of matter if and only if the simple factors alone distinguish the content from its conjugate, that is, if the content is not equivalent to its conjugate as a representation of the simple factors.
+\end{theorem}
+\begin{proof}[Outline of the proof]
+If a representation and its conjugate occur equally often, their contributions to \eqref{eq:winding} cancel. If one of them occurs more often, it is not the trivial representation, and its index under some simple factor is positive. The number that is $1$ for this representation, $-1$ for its conjugate and zero for all others is then changed.
+\end{proof}
+\noindent
+Left-handed fields and their conjugates have opposite hands. The theorem therefore states that the forces can change the amount of matter if and only if the simple factors act differently on the two hands. In nature this is observed. The weak force acts on quarks of one hand only. In a generation the field $Q$ contains three doublets of $\SU(2)$, one for each color, and the antitriplets contain none, so that a weak field with the winding number 1 changes the number of quarks minus that of antiquarks by 3 in each generation. This is one baryon. Two groups are excluded at once. $\U(1)$ has no winding number, and every representation of $\SU(2)$ is equivalent to its conjugate. For this reason leptons have no matter number in the sense used here.
+
+The theorem says which changes the formula \eqref{eq:winding} permits. It says nothing on their rate, which is strongly suppressed at present temperatures \cite{MRM}, or on the origin of the excess of matter in the universe.
+
+\section{The main theorems}\label{sec:main}
+
+\subsection{Fifty-seven kinds}
+\begin{theorem}[the least theory whose forces can change the amount of matter]\label{B3}
+Let a theory contain $N\ge3$ identical copies of a content for which the anomalies cancel and the forces allow no mass. Let the forces be able to change the amount of matter of the content. Further fields may be present.
+\begin{enumerate}[label=(\alph*)]
+\item There are at least 57 kinds of particle states.
+\item If there are exactly 57, the number of copies is three, the gauge algebra is that of the Standard Model, each copy is a generation, and there are no further fields. Conversely, three generations satisfy all conditions.
+\item For every odd $N$ there are at least $12+15N$ kinds, and exactly $12+15N$ only for the Standard Model with $N$ generations.
+\item If records as in Theorem~\ref{B1} show which kinds are present, the budget is at least $57\,\e$. If it is smaller than $58\,\e$, \textup{(b)} applies. If it is smaller than $57\,\e$ and the other conditions hold, the forces conserve the amount of matter.
+\end{enumerate}
+\end{theorem}
+\noindent
+In (b) and in what follows, two theories that differ by the names of the fields, by a conjugation of all fields or by the unit of charge are regarded as the same. Neither the group, nor the representations, nor leptons, nor a factor $\U(1)$ are mentioned in the conditions.
+
+\subsection{Sixty-one kinds}
+In nature the quarks have mass. In the Standard Model it comes from a coupling of two fermion fields to a scalar field that has a vacuum value. We call a field of the content a \emph{quark} if it has a complex representation of a simple factor, that is, one that is not equivalent to its conjugate.
+
+\begin{theorem}[the least theory with a quark that couples to a scalar field]\label{B4}
+Let the conditions of Theorem~\ref{B3} hold. Let there be scalar fields, and let some quark have an invariant coupling to a field of the content and a scalar field.
+\begin{enumerate}[label=(\alph*)]
+\item There are at least 61 kinds of particle states.
+\item If there are exactly 61, the theory without its scalar fields is the Standard Model with three generations, and there is one complex scalar doublet without color, with the charge $3v$ or $-3v$. Conversely, this theory satisfies all conditions.
+\item For every odd $N$ there are at least $16+15N$ kinds, and exactly $16+15N$ only for the Standard Model with $N$ generations and one such doublet.
+\item With records as in Theorem~\ref{B1} the budget is at least $61\,\e$, and if it is smaller than $62\,\e$, \textup{(b)} applies.
+\end{enumerate}
+\end{theorem}
+\noindent
+The number is
+\begin{equation}\label{eq:61}
+12+45+4=61 .
+\end{equation}
+It is a minimum over the gauge algebra, the fermion fields, the number of copies and the scalar fields together. Paper~13 obtains the same number from the fields that are known from experiment.
+
+The condition is that the symmetry allows a coupling. Without one no quark obtains mass from a scalar field at lowest order. The coupling is not sufficient for this, since the scalar field also needs a vacuum value. The bound holds for all theories in which one quark, or all of them, obtain mass in this way, and the theory in (b) is among them: with one doublet and couplings of full rank all quarks and all charged leptons can have mass.
+
+\subsection{Other counts}
+The numbers 57 and 61 count each kind once. The result does not depend on this.
+
+\begin{theorem}[other counts]\label{B6}
+Let the conditions of Theorem~\ref{B4} hold, let $s$ be the number of real components of the scalar fields, and let $g$, $f$ and $\sigma$ be positive numbers with $g<3f$ and $\sigma<2f$. Then
+\begin{equation}\label{eq:weights}
+g\,\dim G+f\,Nn+\sigma\,s\ \ge\ 12\,g+45\,f+4\,\sigma,
+\end{equation}
+and equality holds only for the Standard Model with three generations and one scalar doublet.
+\end{theorem}
+\noindent
+One case has a direct physical meaning. The pressure of a gas of free massless particles at the temperature $T$ is $\frac{\pi^2}{90}\,g_*T^4$, in units with $\hbar=c=k_{\mathrm B}=1$. The number $g_*$ counts 2 for the two helicities of a gauge field, $2\cdot\frac78$ for the particle and the antiparticle that belong to a component of a fermion field, and 1 for a real scalar component. The energy and the entropy are proportional to the same number. With $g=2$, $f=\frac74$ and $\sigma=1$ the theorem gives
+\begin{equation}\label{eq:gstar}
+g_*\ \ge\ 24+78.75+4=106.75 .
+\end{equation}
+This is the known value for the Standard Model at temperatures far above the masses of its particles \cite{Husdal}. Among all theories that satisfy the conditions it is the least one, and no other theory has it. The pressure does not refer to single components of a multiplet. The result is thus not tied to the idea that such components are distinguished.
+
+The two conditions on the weights are shown in Fig.~\ref{fig:weights}. The condition $g<3f$ cannot be weakened. If a generator counts more than three times as much as a component, four copies of the quarks alone with one scalar doublet, without leptons and without $\U(1)$, are smaller (Sec.~\ref{sec:number}). The two counts differ by $3f-g$. The condition $\sigma<2f$ is used in the proof, and we do not claim that it is necessary.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{weights}
+\caption{The weights for which Theorem~\ref{B6} is proved (shaded). The points are the two cases of the text, every kind counted once and the hot gas. To the right of the vertical line the conclusion is false. The horizontal line is the limit of the proof, and nothing is stated about the weights above it.}\label{fig:weights}
+\end{figure}
+
+\section{Why the least theory is the Standard Model}\label{sec:why}
+
+This section explains the proof. We consider three copies and return to other numbers at the end. The complete proofs are in Secs.~S6--S8 of the supplement.
+
+\subsection{Color}
+By Theorem~\ref{T11} the simple factors distinguish the content from its conjugate. Hence at least one simple factor $K$ has complex representations. The simple groups with this property are $\SU(m)$ with $m\ge3$, the groups $\mathrm{Spin}(4m+2)$ with $m\ge2$, and $\mathrm E_6$ \cite{Slansky}. The smallest of them is $\SU(3)$, with 8 generators.
+
+If $\SU(3)$ is the only simple factor, a copy needs many components. Its triplets and antitriplets have the anomalies $1$ and $-1$. With triplets and antitriplets alone the anomaly vanishes only if there are equally many of both, and then the content is equivalent to its conjugate. A larger representation is needed. The sextet has the anomaly 7, and seven antitriplets compensate it. This content has $6+21=27$ components, and no content has fewer. For three copies the theory has $8+81=89$ kinds.
+
+\subsection{A second factor}
+Fewer components are sufficient if a second simple factor acts on some of the quarks. The smallest is $\SU(2)$, with 3 generators. The field $Q=(\mathbf3,\mathbf2)$ has 6 components and the anomaly 2. Two antitriplets $u$ and $d$ compensate it. The content $Q+u+d$ has 12 components, its cubic anomaly vanishes, and the group distinguishes it from its conjugate, because the triplets are paired by $\SU(2)$ and the antitriplets are not. No smaller content has these properties, for any gauge algebra. For $\SU(3)\times\SU(2)$ and at most 15 components it is also the only possibility for the fields with color, apart from cases that the following steps exclude.
+
+\subsection{Leptons}
+The field $Q$ contains three doublets of $\SU(2)$, one for each color, and $u$ and $d$ contain none. The number of doublets of all three copies together is $9$ and has to be even. A further doublet is required in each copy. With so few components it has no color. This is the lepton doublet $L=(\mathbf1,\mathbf2)$, and the copy has 14 components. Leptons thus occur in the least theory because the number of colors and the number of copies are both odd.
+
+\subsection{Hypercharge and the electron}
+Without a charge, $L$ is equivalent to its conjugate. A single doublet of this kind has no mass term, but two copies of it have one, and with three generations a mass is allowed. The forces allow no mass only if $L$ has a charge. A factor $\U(1)$ is therefore required. We denote the charges by the names of the fields. The anomalies of the charge with two fields of $\SU(3)$ and of $\SU(2)$ give
+\begin{equation}\label{eq:lin}
+2Q+u+d=0,\qquad 3Q+L=0 .
+\end{equation}
+The sum of the charges of all components is $6Q+3u+3d+2L=2L$. It has to vanish, and with the 14 components present $L$ would have no charge. Hence there is at least one more component. With a single one the copy has 15, and it is a field $e$ on which only $\U(1)$ acts. The same sum now gives $e=-2L=6Q$. With $u=-Q+w$ and $d=-Q-w$ the condition on the cubes of the charges becomes
+\begin{equation}\label{eq:cub}
+6Q^3+3u^3+3d^3+2L^3+e^3=18\,Q\,(9Q^2-w^2)=0 .
+\end{equation}
+Since $L\neq0$, also $Q\ne0$, and $w=\pm3Q$. Up to the names of $u$ and $d$ this gives $u=-4Q$ and $d=2Q$. The content is \eqref{eq:gen}, and the sum of its charges vanishes (Fig.~\ref{fig:balance}). The 15 components and all their charges are determined (Fig.~\ref{fig:chain}). With several factors $\U(1)$ the relations \eqref{eq:lin} and \eqref{eq:cub} hold for every linear combination of the charges. The names of the fields then denote linear forms in the coefficients of the combination, and the product $Q\,(3Q-w)(3Q+w)$ vanishes identically. Since $Q$ does not, one of the two other factors does, and all charges are multiples of the form $Q$. Only one combination acts on the fields.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{chain}
+\caption{How the 15 components of a copy follow. Each square is a component. Below each field is the condition that requires it, and below that the number of components up to this step.}\label{fig:chain}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{charges_balance}
+\caption{The sum of the charges. Each square is one of the 15 components of a generation and stands at its charge. A beam with equal weights at these places is at rest on a support at zero. The figure shows one of the conditions. The charges also satisfy \eqref{eq:lin} and \eqref{eq:cub}.}\label{fig:balance}
+\end{figure}
+
+If there is no factor $\U(1)$, the lepton doublet is excluded, and larger quark multiplets have to take its place. The least content is then $(\mathbf3,\mathbf3)+3\,(\bb{\mathbf3},\mathbf1)$ with 18 components (Theorem~S9). A factor $\U(1)$ adds one generator and removes nine components.
+
+\subsection{Every other gauge algebra}\label{sec:others}
+It remains to show that no other gauge algebra leads to a smaller theory. Four cases have to be distinguished (Fig.~\ref{fig:cases}).
+
+If the factor $K$ that distinguishes the content from its conjugate is not $\SU(3)$, it has at least 15 generators, the number of $\SU(4)$. Its nontrivial representations have at least four dimensions. If a copy has fewer than 15 components, the condition on the anomaly of $K$ leaves only pairs of conjugate representations of $K$, by the facts in Sec.~S7.3 of the supplement, and $K$ does not distinguish the content from its conjugate. A copy therefore has at least 15 components again, and there are at least $15+45=60$ kinds. An example is $\SU(5)$, for which the fields of a generation form the representations $\bb{\mathbf5}$ and $\mathbf{10}$ with 15 components. If $\SU(3)$ is the only simple factor, there are at least 89, as shown above. If there are further factors besides $\SU(3)$ and one $\SU(2)$, the algebra has at least $8+3+3=14$ generators. For all of these algebras a copy needs at least 15 components, by the argument on $Q$, the antitriplets and the doublets, which does not depend on what else is in the group. This gives at least $59$ kinds.
+
+The case $\SU(3)\times\SU(2)$ with any number of factors $\U(1)$ remains. Without $\U(1)$ there are at least $11+54=65$ kinds, with one factor at least $12+45=57$, and each further factor adds one. The number 57 is reached in one way only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{cases}
+\caption{The cases of the proof for three copies, without scalar fields. The last case contains every algebra with $\SU(3)$ and further simple parts that together have more than three generators. $\dim G$ is the number of generators and $n$ the number of components of a copy. The number 57 occurs only for one factor $\U(1)$, and only if each copy is a generation.}\label{fig:cases}
+\end{figure}
+
+What is used of the simple groups other than $\SU(2)$ and $\SU(3)$ is a short list of facts on their representations with at most 14 dimensions. It is stated in Sec.~S7.3 of the supplement. The comparison is not empty. Three copies of $(\mathbf4,\mathbf2)+2\,(\bb{\mathbf4},\mathbf1)$ with the group $\SU(4)\times\SU(2)$ satisfy all conditions of Theorem~\ref{B3} and have 66 kinds, and three generations of $\SU(5)$ have $24+45=69$.
+
+\subsection{The number of copies}\label{sec:number}
+The argument on the doublets uses that the number of copies is odd. For an even number the doublets of the quarks are even in number without leptons, and the content $Q+u+d$ with 12 components and no charge is sufficient. The least number of kinds is then $11+12N$. For odd $N\ge3$ it is $12+15N$ under the conditions of Theorem~\ref{B3} (Fig.~\ref{fig:copies}). A single copy is different, since a doublet without charge has no mass term by itself. The number 27 holds for one copy if fields that are conjugate to themselves are excluded as well. Four copies have at least 59 kinds, five at least 87. If at least three copies are required, the least number is reached for exactly three.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{copies}
+\caption{The least number of kinds for $N$ identical copies, without scalar fields. Full circles: odd $N$, generations of the Standard Model. Open circles: even $N$, quarks of $\SU(3)\times\SU(2)$ without leptons and without charge. The theorems require at least three copies, and the shaded region contains the smaller numbers. For $N=1$ it is required in addition that no field is conjugate to itself. The dotted line is at 57.}\label{fig:copies}
+\end{figure}
+
+\subsection{The scalar doublet}
+Let a quark of a generation couple to a scalar field. A scalar field with color has at least six real components. If the scalar field has no color, the two fermion fields have to combine to a singlet of color, and this is possible only for $Q$ and one of the antitriplets. The antitriplet is a singlet of $\SU(2)$. The product of the two fields is therefore a doublet, and so is the scalar field. A doublet is complex and has four real components. Its charge is $3Q$ or $-3Q$ by the values of $u$ and $d$.
+
+A theory with more fermions can have a smaller scalar field. The content $(\mathbf3,\mathbf3)+3\,(\bb{\mathbf3},\mathbf1)$ with 18 components couples to a triplet of $\SU(2)$ with three real components. The sum is nevertheless not less than 61. If all scalar fields together have at most three real components and one of them couples to a quark, each copy has at least 18 components, for every gauge algebra (Lemma~6 of the supplement). Three copies then have at least 54 components, nine more than three generations, while the scalar field has at most three components less. With 61 kinds there are thus at least four scalar components, and by Theorem~\ref{B3} exactly four and three generations. In Theorem~\ref{B6} the condition $g<3f$ excludes four copies of the quarks alone, and the two conditions together exclude theories with more fermions and a smaller scalar field.
+
+\section{Copies with different charges}\label{sec:flavor}
+
+The theorems so far refer to identical copies. In nature the three families have equal representations and equal charges. The next theorem requires only equal representations of the simple factors.
+
+\begin{theorem}[copies that agree under the simple factors]\label{B5}
+Let the content consist of $N\ge3$ copies that have equal representations of the simple factors of $G$, while their charges may differ. Let the anomalies cancel for the copies together, let the forces allow no mass term of these fields, and let them be able to change the amount of matter.
+\begin{enumerate}[label=(\alph*)]
+\item There are at least 54 kinds of particle states, and a theory with 54 exists.
+\item Let scalar fields give mass to all quarks at lowest order, and let their vacuum values leave the simple factors with complex representations unbroken. Then there are at least 61 kinds. If there are exactly 61, the number of copies is three, the gauge algebra is that of the Standard Model, each copy is a generation as a representation of $\SU(3)\times\SU(2)$, and there is one complex scalar doublet without color.
+\item Let there be exactly 61 kinds in \textup{(b)}, and let the doublet also give mass to the charged leptons. Assign the antitriplets and the fields $e$ to the three copies by the mass terms. Then there are numbers $v\ne0$, $y_c$ and $x_c$ such that the fields of the copy $c$ have the charges
+\begin{gather*}
+Q:\ v+y_c,\qquad \text{antitriplets}:\ -4v-y_c\ \text{ and }\ 2v-y_c,\qquad L:\ -3v+x_c,\qquad e:\ 6v-x_c,\\
+y_1+y_2+y_3=0,\qquad (x_1,x_2,x_3)=(x,-x,0)\ \text{ in some order.}
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+\noindent
+The number 57 therefore depends on the identity of the copies, and the number 61 does not. The reason is a property of three numbers. Without the electron a copy has 14 components. If the quarks obtain their masses from one doublet, their contribution to the condition on the cubes of the charges vanishes, and the charges $x$, $y$, $z$ of the three lepton doublets satisfy $x+y+z=0$ and $x^3+y^3+z^3=0$. Since $x^3+y^3+z^3=3xyz$ if the sum is zero, one of them vanishes, and the two others are opposite. Two of the doublets then have an allowed mass. For five copies this argument fails, because five numbers such as $1,5,-7,-8,9$ satisfy both conditions without opposite pairs. For five copies there is a theory with 86 kinds, while five generations with a doublet have 91.
+
+Part (c) shows how far the anomalies and the masses determine the charges. They are the hypercharges up to the numbers $y_c$ for the quarks and $x$ for the leptons. The remaining freedom is excluded by two observations. The three quark families mix with one another, and a coupling that connects two families requires equal charges, so that the $y_c$ vanish. The electron, the muon and the tau have equal electric charges, so that $x=0$. The equality of the charges of the three families is then not a separate assumption. Table~\ref{tab:copies} shows how the numbers depend on what is required of the copies.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.75in}>{\raggedright\arraybackslash}p{2.1in}c@{}}
+\toprule
+Condition on the content & Least theory & Kinds\\\midrule
+at least three identical copies & Standard Model & 57\\
+\quad and a quark that couples to a scalar field & with one scalar doublet & 61\\\addlinespace[2pt]
+at least three copies equal under the simple factors & a generation without $e$ in each copy, one factor $\U(1)$ & 54\\
+\quad and masses of all quarks from scalar fields & generations with one doublet & 61\\\addlinespace[2pt]
+no condition on copies & $Q+u+d+L$ without charges & 25\\
+\quad and no mass between two copies of a field & one generation & 27\\
+\bottomrule
+\end{tabular}
+\caption{The least number of kinds for different conditions on the copies. In all cases the anomalies cancel, no mass is allowed, and the forces can change the amount of matter. All numbers are proved to be the least ones for every gauge algebra (Theorems~S4, S5, S7 and~S11 of the supplement).}\label{tab:copies}
+\end{table}
+
+\section{Beyond the least theory}\label{sec:beyond}
+
+\subsection{The next content}
+Let the group be $\SU(3)\times\SU(2)$ with any number of factors $\U(1)$, let some field feel both simple factors, and let an odd number of identical copies, at least three, have no anomaly and no allowed mass. The contents with 16 components then form a single family. Each consists of a generation and one more field on which only the charges act, a right-handed neutrino. The charges are combinations of hypercharge and of baryon number minus lepton number, $B-L$, and the additional field is protected from mass because it is charged (Theorem~S12). With one factor $\U(1)$ there are $12+48=60$ kinds for three copies, and with hypercharge and $B-L$ as separate factors 61. Figure~\ref{fig:ladder} shows the theories next to the least one. Below 60 there is only the Standard Model, if the algebra contains no part that acts on no fermion.
+
+\begin{figure}[t]
+\centering
+\includegraphics[max width=\linewidth]{next_theories}
+\caption{Theories with three copies by their number of kinds, without scalar fields. From 60 on, the figure shows the theories that are named in the text and is not complete.}\label{fig:ladder}
+\end{figure}
+
+\subsection{Neutrinos and dark matter}
+A field on which no force acts has an allowed mass, even as a single copy. The least theory therefore contains no right-handed neutrinos without charge. This does not show that there are none. Such fields may be present in the theorems and are excluded only if the budget is just sufficient. With the fields \eqref{eq:gen}, one scalar doublet and renormalizable couplings the neutrinos have no mass. Observed neutrinos have mass. The mass can be due to further fields or to an effective coupling of higher dimension \cite{Weinberg}, and we leave this open. If it is due to right-handed neutrinos that carry $B-L$, the theory realized in nature is not the least one but one of the next. If dark matter consists of particles whose mass the gauge symmetry forbids, the same is true.
+
+\section{Discussion}\label{sec:open}
+
+\paragraph{What is assumed.} The theorems have four conditions. The anomalies cancel. The fields that the forces protect from mass form at least three copies. The kinds are those of the free fields, counted without the gauge transformations. For the number 61 a quark couples to a scalar field. That the forces can change the amount of matter is the property that is asked for, and the theorems do not say why nature should have it. The statement that nature realizes the least theory is a further assumption. It would follow if the budget of Theorem~\ref{B1} were just sufficient for forces that can change the amount of matter and for quarks with mass. No paper of the series shows that this is so. The classification and this explanation have to be kept apart.
+
+\paragraph{A second way to the same theory.} The supplement also approaches the question from features that are observed: one simple factor has complex representations, there is a second simple factor, some field feels both, no mass term is invariant, and the copies are identical and odd in number. Among the theories with these features each copy has at least 15 components, and 15 only if it is a generation (Theorem~S10). For every cost that grows with the number of generators and with the number of components only two theories can be the least, the Standard Model and the one with $\SU(3)\times\SU(2)$ and 18 components (Corollary~S13). For each of the first four features there is a smaller theory that lacks this one (Proposition~E). If one of the two simple factors is given up, the condition that a field feels both refers to the factor that remains. Copies that are not identical can form a smaller theory as well.
+
+\paragraph{What would contradict it.} The theorems are mathematical statements. What can be tested is the assumption that the least theory is realized, for the fields whose masses the symmetry forbids and at energies above its breaking. A fourth generation would contradict it. So would a further gauge field that acts on the known fermions, or a further fermion field whose mass is forbidden by the gauge symmetry and that is not part of a generation. The masses of the neutrinos show that the least theory is not complete. Whether they contradict the assumption depends on their origin, and we regard this as the most serious objection to it.
+
+\paragraph{Relation to earlier work.} Geng and Marshak \cite{GM} asked in 1989 for the smallest anomaly-free content of the group of the Standard Model. For a single copy they found the 14 components without the electron and excluded them because the additional doublet cannot obtain a mass. Here this content is excluded by the mass term between two copies, and the group is not given. Frampton and Mohapatra \cite{FM} obtained $\SU(2)$ as the second group from the assumption of $\SU(3)\times\U(1)$ and a simple third factor. Froggatt, Nielsen and Smith \cite{FNS} used the absence of allowed masses as a principle and derived a generation by minimizing the sum of the squares of the hypercharges. Herms and Ruhdorfer \cite{HR} listed the anomaly-free contents of the Standard Model algebra by their number of components and found the content $Q+u+d$ with 12. Cacciapaglia, Deandrea, Kollias and Sannino \cite{GTA} ordered theories with a single simple group and three families by their free energy, and found $\SU(5)$ to be the least. Theorem~\ref{B6} includes products of groups, and the Standard Model is then smaller. That one combination of lepton numbers may be charged without an anomaly, as in Theorem~\ref{B5}(c), is known \cite{HJLV}. The supplement contains a detailed comparison. To our knowledge the characterization of the Standard Model by the property that its forces can change the amount of matter is new, and so are the minimum over the gauge algebra, the fermions, the scalar fields and the number of copies together, and the statement on the degrees of freedom of a hot gas. Our search of the literature was limited.
+
+\paragraph{Open questions.} The number of copies is required and not derived. One property of nature points to it. With one scalar doublet the couplings of the quarks can distinguish the two directions of time only if there are at least three generations \cite{KM}. If this property is asked of generations with one doublet in place of three copies, the least number of generations is three. The property does not exclude a larger number, and it says nothing on other gauge algebras. A second question is why the kinds of the free fields should be what is counted. A third is the relation to the model of Paper~50 \cite{P50}, in which phases at different positions are compared by additional systems that follow the rules of a lattice gauge field. This is an example of how gauge fields can arise from the comparison of distant references, but its group is $\Z_4$ and has no simple factor.
+
+\section*{Verification}
+Theorems~\ref{B1}--\ref{B5} have been verified in the proof assistant Lean~4 with the library Mathlib, Theorem~\ref{T11} and the following ones for every gauge algebra. The proofs use no axioms beyond the three that are standard in Lean. Four things are taken over there: the facts on small representations named in Sec.~\ref{sec:others}, which belong to the known classification \cite{Slansky}, are proved for $\SU(4)$ and have been checked by a program for all groups of rank at most 14, while groups of higher rank have no nontrivial representation with at most 14 dimensions; the formula \eqref{eq:winding}; that conjugate fields have an invariant pairing; and that masses of all quarks have the two consequences stated in the supplement. That the number of kinds is \eqref{eq:count} is proved in the text of the supplement. A formal proof shows that a conclusion follows from the stated definitions. Whether the definitions express what the text says has to be judged by reading them. A second session of this project has rebuilt the files and compared the main statements with the text. The definitions of couplings and of masses contain necessary conditions only, so that the lower bounds hold for a class of theories that is at least as large as the one described here. No outside expert has examined the work.
+
+\section*{Data availability}
+The Lean source files are published with the Technical Supplement, \href{https://doi.org/10.5281/zenodo.19714959}{doi:10.5281/zenodo.19714959}. They contain fixed versions of Lean and Mathlib and instructions for building them.
+
+\section*{Use of artificial intelligence}
+The conceptual framework, the questions and the interpretations are due to the author, who is responsible for the content. The Lean code, the proofs and the greater part of the text were produced by the language models Claude (Anthropic) and Codex (OpenAI) under the author's direction, in several sessions with separate tasks. The work has not yet been reviewed by an outside expert.
+
+\begin{thebibliography}{40}\small
+\bibitem{GM} C.~Q.~Geng, R.~E.~Marshak, Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint, \emph{Physical Review D} \textbf{39} (1989), 693--696. \href{https://doi.org/10.1103/PhysRevD.39.693}{doi:10.1103/PhysRevD.39.693}
+\bibitem{FM} P.~H.~Frampton, R.~N.~Mohapatra, Partial derivation of transformation properties of quarks and leptons, \emph{Physical Review D} \textbf{50} (1994), 3569--3571. \href{https://doi.org/10.1103/PhysRevD.50.3569}{doi:10.1103/PhysRevD.50.3569}
+\bibitem{Geng} C.~Q.~Geng, Anomaly, charge quantization and family, 2001. \href{https://arxiv.org/abs/hep-ph/0101329}{arXiv:hep-ph/0101329}
+\bibitem{BDS} P.~Batra, B.~A.~Dobrescu, D.~Spivak, Anomaly-free sets of fermions, \emph{Journal of Mathematical Physics} \textbf{47} (2006), 082301. \href{https://doi.org/10.1063/1.2222081}{doi:10.1063/1.2222081}
+\bibitem{HR} J.~Herms, M.~Ruhdorfer, GUTs -- how common are they?, 2024. \href{https://arxiv.org/abs/2408.11089}{arXiv:2408.11089}
+\bibitem{Hooft} G.~'t~Hooft, Symmetry breaking through Bell--Jackiw anomalies, \emph{Physical Review Letters} \textbf{37} (1976), 8--11. \href{https://doi.org/10.1103/PhysRevLett.37.8}{doi:10.1103/PhysRevLett.37.8}
+\bibitem{P1} E.~S.~Brooke, \emph{The Enforceability of Distinction}, APF Paper~1, version~6.4, 2026. \href{https://doi.org/10.5281/zenodo.18439200}{doi:10.5281/zenodo.18439200}. The theorem used here is that of the Technical Supplement, version~10.8. \href{https://doi.org/10.5281/zenodo.19714957}{doi:10.5281/zenodo.19714957}
+\bibitem{P5} E.~S.~Brooke, \emph{Quantum Structure in Finite Systems}, APF Paper~5, version~3.0, 2026. \href{https://doi.org/10.5281/zenodo.18439433}{doi:10.5281/zenodo.18439433}
+\bibitem{P13} E.~S.~Brooke, \emph{The Minimal Admissibility Core}, APF Paper~13, version~10.1, 2026. \href{https://doi.org/10.5281/zenodo.18361446}{doi:10.5281/zenodo.18361446}. The result used here is that of the Technical Supplement, version~10.3. \href{https://doi.org/10.5281/zenodo.24732702}{doi:10.5281/zenodo.24732702}
+\bibitem{S2} E.~S.~Brooke, \emph{The Standard Model as the Least Theory of Its Kind. Technical Supplement}, version~9.6, 2026. \href{https://doi.org/10.5281/zenodo.19714959}{doi:10.5281/zenodo.19714959}
+\bibitem{GG} H.~Georgi, S.~L.~Glashow, Gauge theories without anomalies, \emph{Physical Review D} \textbf{6} (1972), 429--431. \href{https://doi.org/10.1103/PhysRevD.6.429}{doi:10.1103/PhysRevD.6.429}
+\bibitem{Witten} E.~Witten, An SU(2) anomaly, \emph{Physics Letters B} \textbf{117} (1982), 324--328. \href{https://doi.org/10.1016/0370-2693(82)90728-6}{doi:10.1016/0370-2693(82)90728-6}
+\bibitem{DS} R.~Delbourgo, A.~Salam, The gravitational correction to PCAC, \emph{Physics Letters B} \textbf{40} (1972), 381--382. \href{https://doi.org/10.1016/0370-2693(72)90825-8}{doi:10.1016/0370-2693(72)90825-8}
+\bibitem{AW} L.~Alvarez-Gaum\'e, E.~Witten, Gravitational anomalies, \emph{Nuclear Physics B} \textbf{234} (1984), 269--330. \href{https://doi.org/10.1016/0550-3213(84)90066-X}{doi:10.1016/0550-3213(84)90066-X}
+\bibitem{vN} J.~von~Neumann, Zur Algebra der Funktionaloperationen und Theorie der normalen Operatoren, \emph{Mathematische Annalen} \textbf{102} (1930), 370--427.
+\bibitem{MRM} D.~E.~Morrissey, M.~J.~Ramsey-Musolf, Electroweak baryogenesis, \emph{New Journal of Physics} \textbf{14} (2012), 125003. \href{https://arxiv.org/abs/1206.2942}{arXiv:1206.2942}
+\bibitem{Husdal} L.~Husdal, On effective degrees of freedom in the early universe, \emph{Galaxies} \textbf{4} (2016). \href{https://arxiv.org/abs/1609.04979}{arXiv:1609.04979}
+\bibitem{Slansky} R.~Slansky, Group theory for unified model building, \emph{Physics Reports} \textbf{79} (1981), 1--128. \href{https://doi.org/10.1016/0370-1573(81)90092-2}{doi:10.1016/0370-1573(81)90092-2}
+\bibitem{Weinberg} S.~Weinberg, Baryon- and lepton-nonconserving processes, \emph{Physical Review Letters} \textbf{43} (1979), 1566--1570. \href{https://doi.org/10.1103/PhysRevLett.43.1566}{doi:10.1103/PhysRevLett.43.1566}
+\bibitem{FNS} C.~D.~Froggatt, H.~B.~Nielsen, D.~J.~Smith, Extending the standard model using charge quantization rules, \emph{Physical Review D} \textbf{55} (1997), 1592--1610. \href{https://doi.org/10.1103/PhysRevD.55.1592}{doi:10.1103/PhysRevD.55.1592}
+\bibitem{GTA} G.~Cacciapaglia, A.~Deandrea, K.~Kollias, F.~Sannino, Grand-unification Theory Atlas: Standard Model and beyond, 2025. \href{https://arxiv.org/abs/2507.06368}{arXiv:2507.06368}
+\bibitem{HJLV} X.-G.~He, G.~C.~Joshi, H.~Lew, R.~R.~Volkas, New-$Z'$ phenomenology, \emph{Physical Review D} \textbf{43} (1991), R22--R24. \href{https://doi.org/10.1103/PhysRevD.43.R22}{doi:10.1103/PhysRevD.43.R22}
+\bibitem{KM} M.~Kobayashi, T.~Maskawa, CP-violation in the renormalizable theory of weak interaction, \emph{Progress of Theoretical Physics} \textbf{49} (1973), 652--657. \href{https://doi.org/10.1143/PTP.49.652}{doi:10.1143/PTP.49.652}
+\bibitem{P50} E.~S.~Brooke, \emph{A Finite Foundation for Quantum Mechanics from Bits and Records}, APF Paper~50, version~1.2, 2026. \href{https://doi.org/10.5281/zenodo.25728551}{doi:10.5281/zenodo.25728551}
+\end{thebibliography}
+\end{document}

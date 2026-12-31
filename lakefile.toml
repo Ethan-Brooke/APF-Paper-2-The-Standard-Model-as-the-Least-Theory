@@ -1,0 +1,49 @@
+name = "Paper2"
+version = "9.6.0"
+defaultTargets = ["Paper2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Paper2"
+srcDir = "Lean"
+roots = [
+  "WhatCannotBeUndone",
+  "WhatAChangeCosts",
+  "AQuarterTurnIsEnough",
+  "LeastTheory",
+  "EachConditionIsNeeded",
+  "AnomalyByAnomaly",
+  "EveryGaugeGroup",
+  "WithoutU1",
+  "OnlyTheStandardModel",
+  "AsymptoticFreedom",
+  "OneCopyAndEveryCost",
+  "EighteenAndABudget",
+  "TheNextContent",
+  "OneQuarterTurn",
+  "ToldApartByTheForces",
+  "WhatMassesLeave",
+  "MatterIsNotConserved",
+  "HandOfAMover",
+  "PricesAndCopies",
+  "FromPaper1",
+  "FromPaper5",
+  "AGenerationIsSuchASystem",
+  "FromPapers1And5",
+  "TheStartingPointAlone",
+  "TheScalarField",
+  "ChargesThatDiffer",
+  "AtLeastThree",
+  "EveryAlgebra",
+  "EveryAlgebraBounds",
+  "EveryAlgebraScalars",
+  "EveryAlgebraMain",
+  "EveryAlgebraAlike",
+  "EveryAlgebraExamples",
+  "EveryNumberOfCopies",
+  "Checked"
+]
